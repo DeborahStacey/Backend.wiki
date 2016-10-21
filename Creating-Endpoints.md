@@ -95,7 +95,7 @@ Once you have a Provider setup you will have also defined a controller that it w
 
 Similar to before the "<>" have to be replaced with the named indicators. But it is important to note that for all the files it is very important to have the names of each of them the same as the name inside of the files. E.g., If you name the controller "UserController" you must name the file "UserController.php". You can review the Providers and Controllers folder to see the current naming convention.
 
-Lastly to finish up creating a new endpoint you need to inform the application that it exist therefore you need to modify the "api.php" file found in the root directory. You will need to add the following code bellow before `$app->run()` and replace the "<>" with the corresponding information needed.
+Lastly to finish up creating a new endpoint you need to inform the application that it exist therefore you need to modify the "api.php" file found in the root directory. You will need to add the following code below before `$app->run()` and replace the "<>" with the corresponding information needed. Also you will need to add in another line just below the vendor autoload it should be in the following format `use WellCat\Providers\\<Name\>ControllerProvider`.
 
 
     $<name>ConProv = new <Name>ControllerProvider();
