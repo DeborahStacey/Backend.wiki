@@ -97,7 +97,7 @@ Similar to before the "<>" have to be replaced with the named indicators. But it
 
 Lastly to finish up creating a new endpoint you need to inform the application that it exist therefore you need to modify the "api.php" file found in the root directory. You will need to add the following code below before `$app->run()` and replace the "<>" with the corresponding information needed. Also you will need to add in another line just below the vendor autoload it should be in the following format:
 
-`use WellCat\Providers\<Name>ControllerProvider;`.
+`use WellCat\Providers\<Name>ControllerProvider;`
 
 
     $<name>ConProv = new <Name>ControllerProvider();
