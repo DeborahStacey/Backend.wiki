@@ -53,10 +53,13 @@ class UserControllerProvider implements ControllerProviderInterface, ServiceProv
 }
 `
 
-With the above code there are a few things noted in "<>". Inside of them are descriptions as to what goes there. Also where it says '->get` this is the type of request being made the other options are as follows:
+With the above code there are a few things noted in "<>". Inside of them are descriptions as to what goes there. Also where it says '->get' this is the type of request being made the other options are as follows:
+
 `
 ->post
+
 ->put
+
 ->delete
 `
 
@@ -104,6 +107,8 @@ Lastly to finish up creating a new endpoint you need to inform the application t
 
 `
 $<name>ConProv = new <Name>ControllerProvider();
+
 $app->register($<name>ConProv);
+
 $app->mount('/<preLinkIfWanted>', $<name>ConProv);
 `
