@@ -1,5 +1,3 @@
-##Getting Started
-
 When it comes to adding a new endpoint from scratch there are several things that need to be done. This will attempt to give you a good idea of what those things are.
 
 When getting started with the creation of a new endpoint you will always need to have a provider that will give access to it. What is meant by this is you need to create a link of which a user will be able to hit and this is done by creating a new provider. Below is a basic setup of a template provider.
