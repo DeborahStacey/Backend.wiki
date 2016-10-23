@@ -7,12 +7,18 @@ Method: POST
 
     body:
     {
-        "email": "myEmail@mail.com",
+        "email": "fakeEmail@mymail.com",
         "password": "Test123",
         "firstName": "Devin",
-        "lastName": "Dagg"
+        "lastName": "Dagg",
+        "address": {
+            "street": "1234 Gordon Street",
+            "unit": " ",
+            "city": "Guelph",
+            "postalCode": "N1G 5C3",
+            "locationID": 13
+        }
     }
-
     Response: 201, 
     {
         "success": true
