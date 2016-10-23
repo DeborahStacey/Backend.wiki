@@ -10,7 +10,7 @@ When getting started with the creation of a new endpoint you will always need to
     use Silex\ControllerCollection;
     use Silex\ControllerProviderInterface;
     use Silex\ServiceProviderInterface;
-    use WellCat\Controller\<Name>Controller;
+    use WellCat\Controllers\<Name>Controller;
     use WellCat\JsonResponse;
 
     class <Name>ControllerProvider implements ControllerProviderInterface, ServiceProviderInterface
