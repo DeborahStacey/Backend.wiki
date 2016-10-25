@@ -2,7 +2,7 @@ URL "cat.ddns.net/Backend/api.php"
 
 ##User Endpoints
 
-####Register User
+####==== Register User ====
 
 /user/register
 
@@ -27,7 +27,7 @@ Method: POST
         "success": true
     }
 
-####User Login
+####==== User Login ====
 
 /user/login
 
@@ -44,7 +44,7 @@ Method: POST
         "success": true
     }
 
-####Check Authentication
+####==== Check Authentication ====
 Temporary Endpoint
 
 /user/authenticated
@@ -59,7 +59,7 @@ Method: GET
 
 ##Location Endpoints
 
-####Get Countries
+####==== Get Countries ====
 /address/countries
 
 Method: GET
@@ -79,7 +79,7 @@ Method: GET
       "success": "true"
     }
 
-####Get Locations
+####==== Get Locations ====
 /address/{countryID}/locations
 
 Method: GET
