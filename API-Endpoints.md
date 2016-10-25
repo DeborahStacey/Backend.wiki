@@ -1,4 +1,7 @@
 ##User Endpoints
+
+URL "cat.ddns.net/Backend/api.php"
+
 ####==== Register User ==== 
 
 /user/register
