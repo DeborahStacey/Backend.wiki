@@ -1,8 +1,8 @@
-##User Endpoints
-
 URL "cat.ddns.net/Backend/api.php"
 
-####==== Register User ==== 
+##User Endpoints
+
+####Register User
 
 /user/register
 
@@ -27,7 +27,7 @@ Method: POST
         "success": true
     }
 
-####==== User Login ==== 
+####User Login
 
 /user/login
 
@@ -44,7 +44,7 @@ Method: POST
         "success": true
     }
 
-####==== Check Authentication ==== 
+####Check Authentication
 Temporary Endpoint
 
 /user/authenticated
@@ -57,3 +57,48 @@ Method: GET
         "message": "Successfully authenticated"
     }
 
+##Location Endpoints
+
+####Get Countries
+/address/countries
+
+Method: GET
+
+    Response: 200, 
+    {
+      "countries": [
+        {
+          "id": 1,
+          "name": "Canada"
+        },
+        {
+          "id": 2,
+          "name": "United States"
+        }, ...
+      ],
+      "success": "true"
+    }
+
+####Get Locations
+/address/{countryID}/locations
+
+Method: GET
+
+    Response: 200, 
+    {
+      "locations": [
+        {
+          "id": 1,
+          "name": "Quebec"
+        },
+        {
+          "id": 2,
+          "name": "Prince Edward Island"
+        },
+        {
+          "id": 3,
+          "name": "Nova Scotia"
+        }, ...
+      ],
+      "success": "true"
+    }
