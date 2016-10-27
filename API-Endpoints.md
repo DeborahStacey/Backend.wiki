@@ -173,3 +173,27 @@ Method: GET
             }, ...
         ]
     }
+
+####Pet Endpoints
+
+==== Create Pet ====
+/pet/create
+
+Method: POST
+
+    Body:
+    {
+        "name": "Fluffy",
+        "breed": 1,
+        "gender": 1,
+        "dateOfBirth": "2016-10-23",
+        "weight": 15.2,
+        "height": 5.12,
+        "length": 13.56
+    }
+
+
+    Response: 200, 
+    {
+        "success": true
+    }
