@@ -1,4 +1,19 @@
-URL "cat.ddns.net/Backend/api.php"
+#URL: [cat.ddns.net/Backend/api.php](http://cat.ddns.net/Backend/api.php)
+
+##Table of Contents
+1. [User Endpoints](#user-endpoints)
+   1. [Register User](#-register-user-)
+   2. [User Login](#-user-login-)
+   3. [Check Authentication](#-check-authentication-)
+2. [Location Endpoints](#location-endpoints)
+   1. [Get Countries](#-get-countries-)
+   2. [Get Locations](#-get-locations-)
+3. [Animal Endpoints](#animal-endpoints)
+   1. [Get Animals](#-get-animals-)
+   2. [Get Breeds](#-get-breeds-)
+   3. [Get Genders](#-get-genders-)
+4. [Pet Endpoints](#pet-endpoints)
+   1. [Create Pet](#-create-pet-)
 
 ##User Endpoints
 
@@ -105,7 +120,7 @@ Method: GET
 
 ##Animal Endpoints
 
-####==== Animals ====
+####==== Get Animals ====
 /animal/animals
 
 Method: GET
@@ -129,7 +144,7 @@ Method: GET
         ]
     }
 
-####==== Breeds ====
+####==== Get Breeds ====
 /animal/{animalID}/breeds
 
 Method: GET
@@ -154,7 +169,7 @@ Method: GET
     }
 
 
-####==== Genders ====
+####==== Get Genders ====
 /animal/genders
 
 Method: GET
