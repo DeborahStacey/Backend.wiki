@@ -71,6 +71,8 @@ Method: GET
         "message": "Successfully authenticated"
     }
 
+[Back to top](#)
+
 ##Location Endpoints
 
 ####==== Get Countries ====
@@ -116,6 +118,8 @@ Method: GET
         }, ...
       ]
     }
+
+[Back to top](#)
 
 ##Pet Endpoints
 
@@ -209,3 +213,5 @@ Method: GET
             }, ...
         ]
     }
+
+[Back to top](#)
