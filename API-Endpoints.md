@@ -66,6 +66,7 @@ Method: GET
 
     Response: 200, 
     {
+      "success": true,
       "countries": [
         {
           "id": 1,
@@ -75,8 +76,7 @@ Method: GET
           "id": 2,
           "name": "United States"
         }, ...
-      ],
-      "success": "true"
+      ]
     }
 
 ####==== Get Locations ====
@@ -86,6 +86,7 @@ Method: GET
 
     Response: 200, 
     {
+      "success": true,
       "locations": [
         {
           "id": 1,
@@ -99,8 +100,7 @@ Method: GET
           "id": 3,
           "name": "Nova Scotia"
         }, ...
-      ],
-      "success": "true"
+      ]
     }
 
 ##Animal Endpoints
@@ -112,6 +112,7 @@ Method: GET
 
     Response: 200,
     {
+        “success”: true,
         “animals”: [
             {
                 “id”: 1,
@@ -125,8 +126,7 @@ Method: GET
                 “id”: 3,
                 “name”: "Bird"
             }, ...
-        ],
-        “success”: true
+        ]
     }
 
 ####==== Breeds ====
@@ -136,6 +136,7 @@ Method: GET
 
     Response: 200,
     {
+        “success”: true,
         “breeds”: [
             {
                 “id”: 1,
@@ -149,8 +150,7 @@ Method: GET
                 “id”: 3,
                 “name”: "Exotic"
             }, ...
-        ],
-        “success”: true
+        ]
     }
 
 
@@ -161,6 +161,7 @@ Method: GET
 
     Response: 200,
     {
+        “success”: true,
         “genders”: [
             {
                 “id”: 1,
@@ -170,6 +171,5 @@ Method: GET
                 “id”: 2,
                 “name”: "Female"
             }, ...
-        ],
-        “success”: true
+        ]
     }
