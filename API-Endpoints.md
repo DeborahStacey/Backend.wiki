@@ -174,9 +174,9 @@ Method: GET
         ]
     }
 
-####Pet Endpoints
+##Pet Endpoints
 
-==== Create Pet ====
+####==== Create Pet ====
 /pet/create
 
 Method: POST
