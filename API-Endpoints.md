@@ -8,12 +8,11 @@
 2. [Location Endpoints](#location-endpoints)
    1. [Get Countries](#-get-countries-)
    2. [Get Locations](#-get-locations-)
-3. [Animal Endpoints](#animal-endpoints)
-   1. [Get Animals](#-get-animals-)
-   2. [Get Breeds](#-get-breeds-)
-   3. [Get Genders](#-get-genders-)
-4. [Pet Endpoints](#pet-endpoints)
+3. [Pet Endpoints](#animal-endpoints)
    1. [Create Pet](#-create-pet-)
+   2. [Get Animals](#-get-animals-)
+   3. [Get Breeds](#-get-breeds-)
+   4. [Get Genders](#-get-genders-)
 
 ##User Endpoints
 
@@ -118,7 +117,29 @@ Method: GET
       ]
     }
 
-##Animal Endpoints
+##Pet Endpoints
+
+####==== Create Pet ====
+/pet/create
+
+Method: POST
+
+    Body:
+    {
+        "name": "Fluffy",
+        "breed": 1,
+        "gender": 1,
+        "dateOfBirth": "2016-10-23",
+        "weight": 15.2,
+        "height": 5.12,
+        "length": 13.56
+    }
+
+
+    Response: 200, 
+    {
+        "success": true
+    }
 
 ####==== Get Animals ====
 /animal/animals
@@ -187,28 +208,4 @@ Method: GET
                 “name”: "Female"
             }, ...
         ]
-    }
-
-##Pet Endpoints
-
-####==== Create Pet ====
-/pet/create
-
-Method: POST
-
-    Body:
-    {
-        "name": "Fluffy",
-        "breed": 1,
-        "gender": 1,
-        "dateOfBirth": "2016-10-23",
-        "weight": 15.2,
-        "height": 5.12,
-        "length": 13.56
-    }
-
-
-    Response: 200, 
-    {
-        "success": true
     }
