@@ -102,3 +102,74 @@ Method: GET
       ],
       "success": "true"
     }
+
+##Animal Endpoints
+
+####==== Animals ====
+/animal/animals
+
+Method: GET
+
+    Response: 200,
+    {
+        “animals”: [
+            {
+                “id”: 1,
+                “name”: "Cat"
+            },
+            {
+                “id”: 2,
+                “name”: "Dog"
+            },
+            {
+                “id”: 3,
+                “name”: "Bird"
+            }, ...
+        ],
+        “success”: true
+    }
+
+####==== Breeds ====
+/animal/{animalID}/breeds
+
+Method: GET
+
+    Response: 200,
+    {
+        “breeds”: [
+            {
+                “id”: 1,
+                “name”: "Persian"
+            },
+            {
+                “id”: 2,
+                “name”: "Maine Coon"
+            },
+            {
+                “id”: 3,
+                “name”: "Exotic"
+            }, ...
+        ],
+        “success”: true
+    }
+
+
+####==== Genders ====
+/animal/genders
+
+Method: GET
+
+    Response: 200,
+    {
+        “genders”: [
+            {
+                “id”: 1,
+                “name”: "Male"
+            },
+            {
+                “id”: 2,
+                “name”: "Female"
+            }, ...
+        ],
+        “success”: true
+    }
