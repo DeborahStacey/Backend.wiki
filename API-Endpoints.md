@@ -50,7 +50,7 @@ Method: POST
     body:
     {
         "email": "myEmail@mail.com",
-        "password": "Test123",
+        "password": "Test123"
     }
 
     Response: 200, 
