@@ -69,6 +69,20 @@
 | lastupdated    | timestamp                   | 
 | dateadded      | timestamp                   | default timezone 'EST'
 
+###FitCat Table
+|      Column      |          Type          | Modifiers 
+|------------------|------------------------|-----------
+| petid            | bigint                 | 
+| weight           | real                   | 
+| steps            | integer                | 
+| activerhours     | real                   | 
+| inactivehours    | real                   | 
+| waterconsumption | real                   | 
+| foodconsumption  | real                   | 
+| foodbrand        | character varying(255) | 
+| description      | text                   | 
+| date             | date                   | 
+
 ###Gender Table
 |  Column  |          Type          | Modifiers 
 |----------|------------------------|-----------
