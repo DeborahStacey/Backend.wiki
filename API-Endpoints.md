@@ -5,11 +5,15 @@
    1. [Register User](#-register-user-)
    2. [User Login](#-user-login-)
    3. [Check Authentication](#-check-authentication-)
-2. [Location Endpoints](#location-endpoints)
+2. [Pet Endpoints](#pet-endpoints)
+   1. [Create Pet](#-create-pet-)
+   2. [Get Pets](#-get-pets-)
+   3. [Get Pet](#-get-pet-)
+   4. [Share Pet](#-share-pet-)
+3. [Location Endpoints](#location-endpoints)
    1. [Get Countries](#-get-countries-)
    2. [Get Locations](#-get-locations-)
-3. [Pet Endpoints](#animal-endpoints)
-   1. [Create Pet](#-create-pet-)
+4. [Animal Endpoints](#animal-endpoints)
    2. [Get Animals](#-get-animals-)
    3. [Get Breeds](#-get-breeds-)
    4. [Get Genders](#-get-genders-)
@@ -22,7 +26,7 @@
 
 Method: POST
 
-    body:
+    Body:
     {
         "email": "fakeEmail@mymail.com",
         "password": "Test123",
@@ -47,13 +51,30 @@ Method: POST
 
 Method: POST
 
-    body:
+    Body:
     {
         "email": "myEmail@mail.com",
         "password": "Test123"
     }
 
     Response: 200, 
+    {
+        "success": true
+    }
+
+####==== Change Password ====
+
+/user/changePassword
+
+Method: PUT
+
+    Body:
+    {
+        "currentPassword": "Test123",
+        "newPassword": "NewPassword123"
+    }
+
+    Response: 201, 
     {
         "success": true
     }
@@ -144,6 +165,87 @@ Method: POST
     {
         "success": true
     }
+
+
+####==== Get Pets ====
+/pet/pets
+
+Method: GET
+
+    Response: 200, 
+    {
+        "success": true,
+        "personal": [
+            {
+                "petid": 22,
+                "name": "Zoe",
+                "gender": 1,
+                "firstname": "Devin",
+                "lastname": "Dagg",
+                "lastupdated": "2016-11-02"
+            },
+            {
+                "petid": 23,
+                "name": "BunBun",
+                "gender": 2,
+                "firstname": "Devin",
+                "lastname": "Dagg",
+                "lastupdated": "2016-11-05"
+            }, ...
+        ],
+        "shared": [
+            {
+                "petid": 26,
+                "name": "Fankie",
+                "gender": 1,
+                "firstname": "Bob",
+                "lastname": "Builder",
+                "lastupdated": "2016-11-08"
+            }, ...
+        ]
+    }
+
+
+####==== Get Pet ====
+/pet/view/{petID}
+
+Method: GET
+
+    Response: 200, 
+    {
+        "success": true,
+        "pet": {
+            "name": "Zoe",
+            "breedid": 1,
+            "gender": 1,
+            "dateofbirth": "2016-10-23",
+            "weight": "7.2",
+            "height": "12.2",
+            "length": "24.65"
+        }
+    }
+
+####==== Share Pet ====
+/pet/accessibility
+
+Method: POST
+
+    Body:
+    {
+        "email": "fakeEmail@mymail.com",
+        "petID": "1",
+        "access": "write"
+    }
+
+    Response: 201, 
+    {
+        "success": true
+    }
+
+[Back to top](#)
+
+
+##Animal Endpoints
 
 ####==== Get Animals ====
 /animal/animals
