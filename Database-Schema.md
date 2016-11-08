@@ -72,7 +72,7 @@
 ###FitCat Table
 |      Column      |          Type          | Modifiers 
 |------------------|------------------------|-----------
-| petid            | bigint                 | 
+| petid            | bigint                 | not null Regerences pet.petid
 | weight           | real                   | 
 | steps            | integer                | 
 | activerhours     | real                   | 
