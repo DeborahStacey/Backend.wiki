@@ -1,19 +1,27 @@
-#URL: [cat.ddns.net/Backend/api.php](http://cat.ddns.net/Backend/api.php)
+#URL: [https://cat.ddns.net/Backend/api.php](https://cat.ddns.net/Backend/api.php)
 
 ##Table of Contents
 1. [User Endpoints](#user-endpoints)
    1. [Register User](#-register-user-)
    2. [User Login](#-user-login-)
    3. [Check Authentication](#-check-authentication-)
+   4. [Get User Info](#-get-user-info-)
+   5. [Update Account](#-update-account-)
+   6. [Change Password](#-change-password-)
 2. [Pet Endpoints](#pet-endpoints)
-   1. [Create Pet](#-create-pet-)
-   2. [Get Pets](#-get-pets-)
-   3. [Get Pet](#-get-pet-)
-   4. [Share Pet](#-share-pet-)
-3. [Location Endpoints](#location-endpoints)
+   1. [Create Cat](#-create-cat-)
+   2. [Create Pet](#-create-pet-)
+   3. [Get Pets](#-get-pets-)
+   4. [Get Pet](#-get-pet-)
+   5. [Share Pet](#-share-pet-)
+3. [Practice Management System](#practice-management-endpoints)
+   1. [Check Authentication](#-pm-check-authentication-)
+   2. [Create Cat](#-pm-create-cat-)
+   3. [Create Pet](#-pm-create-pet-)
+4. [Location Endpoints](#location-endpoints)
    1. [Get Countries](#-get-countries-)
    2. [Get Locations](#-get-locations-)
-4. [Animal Endpoints](#animal-endpoints)
+5. [Animal Endpoints](#animal-endpoints)
    2. [Get Animals](#-get-animals-)
    3. [Get Breeds](#-get-breeds-)
    4. [Get Genders](#-get-genders-)
@@ -21,7 +29,6 @@
 ##User Endpoints
 
 ####==== Register User ====
-
 /user/register
 
 Method: POST
@@ -46,7 +53,6 @@ Method: POST
     }
 
 ####==== User Login ====
-
 /user/login
 
 Method: POST
@@ -62,9 +68,70 @@ Method: POST
         "success": true
     }
 
-####==== Change Password ====
+####==== Check Authentication ====
+/user/authenticated
 
+Requires: User logged in
+
+Method: GET
+
+    Response: 200, 
+    {
+        "success": true
+        "message": "Successfully authenticated"
+    }
+
+####==== Get User Info ====
+/user/view
+
+Requires: User logged in
+
+Method: GET
+
+    Response: 200,
+    {
+        "success": true,
+        "userinfo": {
+            "email": "fakeEmail@mymail.com",
+            "firstname": "Devin",
+            "lastname": "Dagg",
+            "phonenumber": null,
+            "street": "4567 Harvard Road",
+            "city": "Guelph",
+            "unit": " ",
+            "locationid": 13,
+            "postalcode": "N3F 6G2"
+        }
+    }
+
+####==== Update Account ====
+/user/update
+
+Requires: User logged in
+
+Method: PUT
+
+    Body:
+    {
+        "password": "Test123",
+        "address": {
+            "street": "4567 Harvard Road",
+            "unit": " ",
+            "city": "Guelph",
+            "postalCode": "N3F 6G2",
+            "locationID": 13
+        }
+    }
+
+    Response: 201, 
+    {
+        "success": true
+    }
+
+####==== Change Password ====
 /user/changePassword
+
+Requires: User logged in
 
 Method: PUT
 
@@ -79,10 +146,157 @@ Method: PUT
         "success": true
     }
 
-####==== Check Authentication ====
-Temporary Endpoint
+[Back to top](#)
 
-/user/authenticated
+##Pet Endpoints
+
+####==== Create Cat ====
+/pet/create
+
+Requires: User logged in
+
+Method: POST
+
+    Body:
+    {
+        "name": "Fluffy",
+        "animalTypeID": 1,
+        "breed": 1,
+        "gender": 1,
+        "dateOfBirth": "2016-10-23",
+        "weight": 15.2,
+        "height": 5.12,
+        "length": 13.56,
+        "declawed": "true",
+        "outdoor": "false",
+        "fixed": "true"
+    }
+
+
+    Response: 200, 
+    {
+        "success": true
+    }
+
+####==== Create Pet ====
+/pet/create
+
+Requires: User logged in
+
+Method: POST
+
+    Body:
+    {
+        "name": "Chevy",
+        "animalTypeID": 2,
+        "breed": 12,
+        "gender": 1,
+        "dateOfBirth": "2016-10-23",
+        "weight": 15.2,
+        "height": 5.12,
+        "length": 13.56
+    }
+
+
+    Response: 200, 
+    {
+        "success": true
+    }
+
+
+####==== Get Pets ====
+/pet/pets
+
+Requires: User logged in and pet(s)
+
+Method: GET
+
+    Response: 200, 
+    {
+        "success": true,
+        "personal": [
+            {
+                "petid": 22,
+                "name": "Zoe",
+                "gender": 1,
+                "breed":1,
+                "firstname": "Devin",
+                "lastname": "Dagg",
+                "lastupdated": "2016-11-02"
+            },
+            {
+                "petid": 23,
+                "name": "BunBun",
+                "gender": 2,
+                "breed":1,
+                "firstname": "Devin",
+                "lastname": "Dagg",
+                "lastupdated": "2016-11-05"
+            }, ...
+        ],
+        "shared": [
+            {
+                "petid": 26,
+                "name": "Fankie",
+                "gender": 1,
+                "breed":1,
+                "firstname": "Bob",
+                "lastname": "Builder",
+                "lastupdated": "2016-11-08"
+            }, ...
+        ]
+    }
+
+
+####==== Get Pet ====
+/pet/view/{petID}
+
+Requires: User logged in and pet
+
+Method: GET
+
+    Response: 200, 
+    {
+        "success": true,
+        "pet": {
+            "name": "Zoe",
+            "breed": 1,
+            "gender": 1,
+            "dateofbirth": "2016-10-23",
+            "weight": "7.2",
+            "height": "12.2",
+            "length": "24.65"
+        }
+    }
+
+####==== Share Pet ====
+/pet/accessibility
+
+Requires: User logged in and pet(s)
+
+Method: POST
+
+    Body:
+    {
+        "email": "fakeEmail@mymail.com",
+        "petID": "1",
+        "access": "write"
+    }
+
+    Response: 201, 
+    {
+        "success": true
+    }
+
+[Back to top](#)
+
+
+##Practice Management Endpoints
+
+####==== PM Check Authentication ====
+/PM/authenticated
+
+Requires: User logged in and access to Practice Management
 
 Method: GET
 
@@ -90,6 +304,59 @@ Method: GET
     {
         "success": true
         "message": "Successfully authenticated"
+    }
+
+####==== PM Create Cat ====
+/PM/create
+
+Requires: User logged in and access to Practice Management
+
+Method: POST
+
+    Body:
+    {
+        "ownerEmail": "myEmail@mymail.com"
+        "name": "Fluffy",
+        "animalTypeID": 1,
+        "breed": 1,
+        "gender": 1,
+        "dateOfBirth": "2016-10-23",
+        "weight": 15.2,
+        "height": 5.12,
+        "length": 13.56,
+        "declawed": "true",
+        "outdoor": "false",
+        "fixed": "true"
+    }
+
+    Response: 200, 
+    {
+        "success": true
+    }
+
+####==== PM Create Pet ====
+/PM/create
+
+Requires: User logged in and access to Practice Management
+
+Method: POST
+
+    Body:
+    {
+        "ownerEmail": "myEmail@mymail.com"
+        "name": "Chevy",
+        "animalTypeID": 2,
+        "breed": 12,
+        "gender": 1,
+        "dateOfBirth": "2016-10-23",
+        "weight": 15.2,
+        "height": 5.12,
+        "length": 13.56
+    }
+
+    Response: 200, 
+    {
+        "success": true
     }
 
 [Back to top](#)
@@ -141,109 +408,6 @@ Method: GET
     }
 
 [Back to top](#)
-
-##Pet Endpoints
-
-####==== Create Pet ====
-/pet/create
-
-Method: POST
-
-    Body:
-    {
-        "name": "Fluffy",
-        "breed": 1,
-        "gender": 1,
-        "dateOfBirth": "2016-10-23",
-        "weight": 15.2,
-        "height": 5.12,
-        "length": 13.56
-    }
-
-
-    Response: 200, 
-    {
-        "success": true
-    }
-
-
-####==== Get Pets ====
-/pet/pets
-
-Method: GET
-
-    Response: 200, 
-    {
-        "success": true,
-        "personal": [
-            {
-                "petid": 22,
-                "name": "Zoe",
-                "gender": 1,
-                "firstname": "Devin",
-                "lastname": "Dagg",
-                "lastupdated": "2016-11-02"
-            },
-            {
-                "petid": 23,
-                "name": "BunBun",
-                "gender": 2,
-                "firstname": "Devin",
-                "lastname": "Dagg",
-                "lastupdated": "2016-11-05"
-            }, ...
-        ],
-        "shared": [
-            {
-                "petid": 26,
-                "name": "Fankie",
-                "gender": 1,
-                "firstname": "Bob",
-                "lastname": "Builder",
-                "lastupdated": "2016-11-08"
-            }, ...
-        ]
-    }
-
-
-####==== Get Pet ====
-/pet/view/{petID}
-
-Method: GET
-
-    Response: 200, 
-    {
-        "success": true,
-        "pet": {
-            "name": "Zoe",
-            "breedid": 1,
-            "gender": 1,
-            "dateofbirth": "2016-10-23",
-            "weight": "7.2",
-            "height": "12.2",
-            "length": "24.65"
-        }
-    }
-
-####==== Share Pet ====
-/pet/accessibility
-
-Method: POST
-
-    Body:
-    {
-        "email": "fakeEmail@mymail.com",
-        "petID": "1",
-        "access": "write"
-    }
-
-    Response: 201, 
-    {
-        "success": true
-    }
-
-[Back to top](#)
-
 
 ##Animal Endpoints
 
