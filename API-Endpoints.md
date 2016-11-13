@@ -14,14 +14,23 @@
    3. [Get Pets](#-get-pets-)
    4. [Get Pet](#-get-pet-)
    5. [Share Pet](#-share-pet-)
-3. [Practice Management System](#practice-management-endpoints)
+3. [Fitcat Endpoints](#fitcat-endpoints)
+   1. [Register Pet](#-fitcat-register-pet-)
+   2. [De-Register Pet](#-fitcat-de-register-pet-)
+   3. [Get Pets](#-fitcat-get-pets-)
+   4. [Get Pet](#-fitcat-get-pet-)
+   5. [Update Weight](#-fitcat-update-weight-)
+   6. [Update Steps](#-fitcat-update-steps-)
+   7. [Update Water](#-fitcat-update-water-)
+   8. [Update Food](#-fitcat-update-food-)
+4. [Practice Management Endpoints](#practice-management-endpoints)
    1. [Check Authentication](#-pm-check-authentication-)
    2. [Create Cat](#-pm-create-cat-)
    3. [Create Pet](#-pm-create-pet-)
-4. [Location Endpoints](#location-endpoints)
+5. [Location Endpoints](#location-endpoints)
    1. [Get Countries](#-get-countries-)
    2. [Get Locations](#-get-locations-)
-5. [Animal Endpoints](#animal-endpoints)
+6. [Animal Endpoints](#animal-endpoints)
    2. [Get Animals](#-get-animals-)
    3. [Get Breeds](#-get-breeds-)
    4. [Get Genders](#-get-genders-)
@@ -290,6 +299,195 @@ Method: POST
 
 [Back to top](#)
 
+##Fitcat Endpoints
+
+####==== Fitcat Register Pet ====
+/fitcat/register
+
+Requires: User logged in
+
+Method: POST
+
+    Body:
+    {
+        "petID": 1
+    }
+
+    Response: 201, 
+    {
+        "success": true
+    }
+
+####==== Fitcat De-Register Pet ====
+/fitcat/deregister
+
+Requires: User logged in and registered pet
+
+Method: POST
+
+    Body:
+    {
+        "petID": 1
+    }
+
+    Response: 201, 
+    {
+        "success": true
+    }
+
+####==== Fitcat Get Pets ====
+/fitcat/pets
+
+Requires: User logged in and registered pet(s)
+
+Method: GET
+
+    Response: 200, 
+    {
+        "success": true,
+        "personal": [
+            {
+                "petid": 1,
+                "name": "Cat",
+                "gender": 1,
+                "breed": 1,
+                "firstname": "Devin",
+                "lastname": "Dagg",
+                "lastupdated": "2016-11-12 22:41:04.673649"
+            }, ...
+        ],
+        "shared": [
+            {
+                "petid": 2,
+                "name": "Derped",
+                "gender": 1,
+                "breed": 1,
+                "firstname": "Not",
+                "lastname": "Cory",
+                "lastupdated": null
+            }, ...
+        ]
+    }
+
+####==== Fitcat Get Pet ====
+/fitcat/view/{petID}
+
+Requires: User logged in and registered pet
+
+Method: GET
+
+    Response: 200, 
+    {
+        "success": true,
+        "pet": {
+            "petid": 1,
+            "name": "Cat",
+            "gender": 1,
+            "breed": 1,
+            "weight": "12.6",
+            "lastupdated": "2016-11-12 22:41:04.673649"
+        },
+        "fitcat": [
+            {
+                "weight": "12.6",
+                "steps": null,
+                "waterconsumption": null,
+                "foodconsumption": null,
+                "foodbrand": null,
+                "description": null,
+                "date": "2016-11-13"
+            },
+            {
+                "weight": "12.6",
+                "steps": 4562,
+                "waterconsumption": "1.2",
+                "foodconsumption": "1.2",
+                "foodbrand": "meow mix",
+                "description": " ",
+                "date": "2016-11-12"
+            }, ...
+        ]
+    }
+
+####==== Fitcat Update Weight ====
+/fitcat/weight
+
+Requires: User logged in and registered pet
+
+Method: POST
+
+    Body:
+    {
+        "petID": 1,
+        "weight": 12.6,
+        "date": "2016-11-12"
+    }
+
+    Response: 201, 
+    {
+        "success": true
+    }
+
+####==== Fitcat Update Steps ====
+/fitcat/steps
+
+Requires: User logged in and registered pet
+
+Method: POST
+
+    Body:
+    {
+        "petID": 1,
+        "steps": 2153,
+        "date": "2016-11-12"
+    }
+
+    Response: 201, 
+    {
+        "success": true
+    }
+
+####==== Fitcat Update Water ====
+/fitcat/water
+
+Requires: User logged in and registered pet
+
+Method: POST
+
+    Body:
+    {
+        "petID": 1,
+        "amount": 1.2,
+        "date": "2016-11-12"
+    }
+
+    Response: 201, 
+    {
+        "success": true
+    }
+
+####==== Fitcat Update Food ====
+/fitcat/food
+
+Requires: User logged in and registered pet
+
+Method: POST
+
+    Body:
+    {
+        "petID": 1,
+        "brand": "Meow Mix",
+        "amount": 1.2,
+        "description": " ",
+        "date": "2016-11-12"
+    }
+
+    Response: 201, 
+    {
+        "success": true
+    }
+
+[Back to top](#)
 
 ##Practice Management Endpoints
 
@@ -329,7 +527,7 @@ Method: POST
         "fixed": "true"
     }
 
-    Response: 200, 
+    Response: 201, 
     {
         "success": true
     }
@@ -354,7 +552,7 @@ Method: POST
         "length": 13.56
     }
 
-    Response: 200, 
+    Response: 201, 
     {
         "success": true
     }
