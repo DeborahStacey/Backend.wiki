@@ -123,6 +123,7 @@ Method: PUT
     Body:
     {
         "password": "Test123",
+        "phoneNumber": "5191239876",
         "address": {
             "street": "4567 Harvard Road",
             "unit": " ",
