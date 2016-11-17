@@ -8,12 +8,15 @@
    4. [Get User Info](#-get-user-info-)
    5. [Update Account](#-update-account-)
    6. [Change Password](#-change-password-)
+   7. [User Logout](#-user-logout-)
 2. [Pet Endpoints](#pet-endpoints)
    1. [Create Cat](#-create-cat-)
    2. [Create Pet](#-create-pet-)
    3. [Get Pets](#-get-pets-)
-   4. [Get Pet](#-get-pet-)
-   5. [Share Pet](#-share-pet-)
+   4. [Get Pet (Cat)](#-get-pet-cat-)
+   5. [Get Pet](#-get-pet-)
+   6. [Share Pet](#-share-pet-)
+   7. [Remove Pet Share](#-remove-pet-share-)
 3. [Fitcat Endpoints](#fitcat-endpoints)
    1. [Register Pet](#-fitcat-register-pet-)
    2. [De-Register Pet](#-fitcat-de-register-pet-)
@@ -156,6 +159,16 @@ Method: PUT
         "success": true
     }
 
+####==== User Login ====
+/user/logout
+
+Method: POST
+
+    Response: 200, 
+    {
+        "success": true
+    }
+
 [Back to top](#)
 
 ##Pet Endpoints
@@ -238,7 +251,7 @@ Method: GET
                 "petid": 23,
                 "name": "BunBun",
                 "gender": 2,
-                "breed":1,
+                "breed": 1,
                 "firstname": "Devin",
                 "lastname": "Dagg",
                 "lastupdated": "2016-11-05"
@@ -274,7 +287,7 @@ Method: GET
             "dateofbirth": "2016-10-23",
             "weight": "7.2",
             "height": "12.2",
-            "length": "24.65"
+            "length": "24.65",
             "declawed": true,
             "outdoor": true,
             "fixed": false
@@ -312,11 +325,29 @@ Method: POST
     Body:
     {
         "email": "fakeEmail@mymail.com",
-        "petID": "1",
+        "petID": 1,
         "access": "write"
     }
 
     Response: 201, 
+    {
+        "success": true
+    }
+
+####==== Remove Pet Share ====
+/pet/accessibility
+
+Requires: User logged in and pet(s)
+
+Method: DELETE
+
+    Body:
+    {
+        "email": "fakeEmail@mymail.com",
+        "petID": 1
+    }
+
+    Response: 200, 
     {
         "success": true
     }
