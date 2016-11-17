@@ -169,7 +169,7 @@ Method: POST
     Body:
     {
         "name": "Fluffy",
-        "animalTypeID": 1,
+        "animalID": 1,
         "breed": 1,
         "gender": 1,
         "dateOfBirth": "2016-10-23",
@@ -197,7 +197,7 @@ Method: POST
     Body:
     {
         "name": "Chevy",
-        "animalTypeID": 2,
+        "animalID": 2,
         "breed": 12,
         "gender": 1,
         "dateOfBirth": "2016-10-23",
@@ -256,8 +256,7 @@ Method: GET
         ]
     }
 
-
-####==== Get Pet ====
+####==== Get Pet (Cat) ====
 /pet/view/{petID}
 
 Requires: User logged in and pet
@@ -270,6 +269,30 @@ Method: GET
         "pet": {
             "name": "Zoe",
             "breed": 1,
+            "gender": 1,
+            "dateofbirth": "2016-10-23",
+            "weight": "7.2",
+            "height": "12.2",
+            "length": "24.65"
+            "declawed": true,
+            "outdoor": true,
+            "fixed": false
+        }
+    }
+
+####==== Get Pet ====
+/pet/view/{petID}
+
+Requires: User logged in and pet
+
+Method: GET
+
+    Response: 200, 
+    {
+        "success": true,
+        "pet": {
+            "name": "Chevy",
+            "breed": 12,
             "gender": 1,
             "dateofbirth": "2016-10-23",
             "weight": "7.2",
@@ -380,11 +403,16 @@ Method: GET
     {
         "success": true,
         "pet": {
-            "petid": 1,
             "name": "Cat",
-            "gender": 1,
             "breed": 1,
+            "gender": 1,
+            "dateofbirth": "2016-10-23",
             "weight": "12.6",
+            "height": "5.12",
+            "length": "13.56",
+            "declawed": false,
+            "outdoor": false,
+            "fixed": false,
             "lastupdated": "2016-11-12 22:41:04.673649"
         },
         "fitcat": [
@@ -515,7 +543,7 @@ Method: POST
     {
         "ownerEmail": "myEmail@mymail.com"
         "name": "Fluffy",
-        "animalTypeID": 1,
+        "animalID": 1,
         "breed": 1,
         "gender": 1,
         "dateOfBirth": "2016-10-23",
@@ -543,7 +571,7 @@ Method: POST
     {
         "ownerEmail": "myEmail@mymail.com"
         "name": "Chevy",
-        "animalTypeID": 2,
+        "animalID": 2,
         "breed": 12,
         "gender": 1,
         "dateOfBirth": "2016-10-23",
