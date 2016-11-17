@@ -170,7 +170,7 @@ Method: POST
     Body:
     {
         "name": "Fluffy",
-        "animalID": 1,
+        "animalTypeID": 1,
         "breed": 1,
         "gender": 1,
         "dateOfBirth": "2016-10-23",
@@ -198,7 +198,7 @@ Method: POST
     Body:
     {
         "name": "Chevy",
-        "animalID": 2,
+        "animalTypeID": 2,
         "breed": 12,
         "gender": 1,
         "dateOfBirth": "2016-10-23",
@@ -544,7 +544,7 @@ Method: POST
     {
         "ownerEmail": "myEmail@mymail.com"
         "name": "Fluffy",
-        "animalID": 1,
+        "animalTypeID": 1,
         "breed": 1,
         "gender": 1,
         "dateOfBirth": "2016-10-23",
@@ -572,7 +572,7 @@ Method: POST
     {
         "ownerEmail": "myEmail@mymail.com"
         "name": "Chevy",
-        "animalID": 2,
+        "animalTypeID": 2,
         "breed": 12,
         "gender": 1,
         "dateOfBirth": "2016-10-23",
