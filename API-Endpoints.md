@@ -15,7 +15,7 @@
    3. [Get Pets](#-get-pets-)
    4. [Get Pet (Cat)](#-get-pet-cat-)
    5. [Get Pet](#-get-pet-)
-   6. [Get Shared Pets](#-get-shared-pets)
+   6. [Get Shared Pets](#-get-shared-pets-)
    7. [Share Pet](#-share-pet-)
    8. [Remove Pet Share](#-remove-pet-share-)
 3. [Fitcat Endpoints](#fitcat-endpoints)
