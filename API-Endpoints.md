@@ -160,7 +160,7 @@ Method: PUT
         "success": true
     }
 
-####==== User Login ====
+####==== User Logout ====
 /user/logout
 
 Method: POST
