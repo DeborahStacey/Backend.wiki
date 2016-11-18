@@ -15,8 +15,9 @@
    3. [Get Pets](#-get-pets-)
    4. [Get Pet (Cat)](#-get-pet-cat-)
    5. [Get Pet](#-get-pet-)
-   6. [Share Pet](#-share-pet-)
-   7. [Remove Pet Share](#-remove-pet-share-)
+   6. [Get Shared Pets](#-get-shared-pets)
+   7. [Share Pet](#-share-pet-)
+   8. [Remove Pet Share](#-remove-pet-share-)
 3. [Fitcat Endpoints](#fitcat-endpoints)
    1. [Register Pet](#-fitcat-register-pet-)
    2. [De-Register Pet](#-fitcat-de-register-pet-)
@@ -313,6 +314,56 @@ Method: GET
             "height": "12.2",
             "length": "24.65"
         }
+    }
+
+####==== Get Shared Pets ====
+/pet/sharedPets
+
+Requires: User logged in and pet(s)
+
+Method: GET
+
+    Response: 200, 
+    {
+        "success": true,
+        "pets": [
+            {
+                "petID": 1,
+                "name": "Fluffy"
+                "shared": [
+                    {
+                        "email": "myEmail@mail.com",
+                        "firstname": "Bobby",
+                        "lastname": "Frankie",
+                        "access": "read"
+                    },
+                    {
+                        "email": "theMan@world.com",
+                        "firstname": "Josh",
+                        "lastname": "Gorp",
+                        "access": "write"
+                    }, ...
+                ]
+            },
+            {
+                "petID": 6,
+                "name": "Chevy"
+                "shared": [
+                    {
+                        "email": "mark@mail.com",
+                        "firstname": "Mark",
+                        "lastname": "FTW",
+                        "access": "read"
+                    },
+                    {
+                        "email": "ekim@sniw.ca",
+                        "firstname": "Mike",
+                        "lastname": "Wins",
+                        "access": "read"
+                    }, ...
+                ]
+            }, ...
+        ]
     }
 
 ####==== Share Pet ====
