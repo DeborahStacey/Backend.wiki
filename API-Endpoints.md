@@ -197,7 +197,7 @@ Method: POST
     }
 
 
-    Response: 200, 
+    Response: 201, 
     {
         "success": true
     }
@@ -222,7 +222,62 @@ Method: POST
     }
 
 
-    Response: 200, 
+    Response: 201, 
+    {
+        "success": true
+    }
+
+####==== Update Cat ====
+/pet/update
+
+Requires: User logged in
+
+Method: PUT
+
+    Body:
+    {
+        "petID": 1,
+        "name": "Fluffy",
+        "animalTypeID": 1,
+        "breed": 1,
+        "gender": 1,
+        "dateOfBirth": "2016-10-23",
+        "weight": 15.2,
+        "height": 5.12,
+        "length": 13.56,
+        "declawed": "true",
+        "outdoor": "false",
+        "fixed": "true"
+    }
+
+
+    Response: 201, 
+    {
+        "success": true
+    }
+
+####==== Update Pet ====
+/pet/update
+
+Requires: User logged in
+
+Method: PUT
+
+    Body:
+    {
+        "petID": 1,
+        "name": "Chevy",
+        "animalTypeID": 2,
+        "breed": 12,
+        "gender": 1,
+        "dateOfBirth": "2016-10-23",
+        "weight": 15.2,
+        "height": 5.12,
+        "length": 13.56
+    }
+
+
+    Response: 201, 
     {
         "success": true
     }
