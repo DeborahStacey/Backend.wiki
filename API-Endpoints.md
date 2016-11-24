@@ -84,7 +84,7 @@ Method: POST
     }
 
 ####==== Check Authentication ====
-/user/authenticated
+/user/authenticate
 
 Requires: User logged in
 
