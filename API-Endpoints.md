@@ -33,10 +33,15 @@
    1. [Check Authentication](#-pm-check-authentication-)
    2. [Create Cat](#-pm-create-cat-)
    3. [Create Pet](#-pm-create-pet-)
-5. [Location Endpoints](#location-endpoints)
+   4. [Update Cat](#-pm-update-cat-)
+   5. [Update Pet](#-pm-update-pet-)
+5. [Admin Endpoints] (#-admin-endpoints-)
+   1. [Get Users] (#-get-users-)
+   2. [Get Specific User] (#-get-specific-user-)
+6. [Location Endpoints](#location-endpoints)
    1. [Get Countries](#-get-countries-)
    2. [Get Locations](#-get-locations-)
-6. [Animal Endpoints](#animal-endpoints)
+7. [Animal Endpoints](#animal-endpoints)
    2. [Get Animals](#-get-animals-)
    3. [Get Breeds](#-get-breeds-)
    4. [Get Genders](#-get-genders-)
@@ -239,18 +244,25 @@ Method: PUT
     Body:
     {
         "petID": 1,
-        "name": "Fluffy",
-        "animalTypeID": 1,
-        "breed": 1,
-        "gender": 1,
-        "dateOfBirth": "2016-10-23",
-        "weight": 15.2,
-        "height": 5.12,
-        "length": 13.56,
-        "declawed": "true",
-        "outdoor": "false",
-        "fixed": "true"
+        [additional changes]
     }
+
+    Note: Update is dynamic and can include any of the following in the body:
+    
+        "owner": "markymark@markmail.com" --This will change the owner of a pet based on the given owner email.
+        "name": "Fluffy"
+        "animalTypeID": 1
+        "breed": 1
+        "gender": 1
+        "dateOfBirth": "2016-10-23"
+        "weight": 15.2
+        "height": 5.12
+        "length": 13.56
+        "declawed": "true"
+        "outdoor": "false"
+        "fixed": "true"
+        "dateOfDeath": "2016-11-20"
+        "reasonForDeath": "Old age"
 
 
     Response: 201, 
@@ -268,15 +280,22 @@ Method: PUT
     Body:
     {
         "petID": 1,
-        "name": "Chevy",
-        "animalTypeID": 2,
-        "breed": 12,
-        "gender": 1,
-        "dateOfBirth": "2016-10-23",
-        "weight": 15.2,
-        "height": 5.12,
-        "length": 13.56
+        [additional changes]
     }
+
+    Note: Update is dynamic and can include any of the following in the body:
+    
+        "owner": "markymark@markmail.com" --This will change the owner of a pet based on the given owner email.
+        "name": "Fluffy"
+        "animalTypeID": 1
+        "breed": 1
+        "gender": 1
+        "dateOfBirth": "2016-10-23"
+        "weight": 15.2
+        "height": 5.12
+        "length": 13.56
+        "dateOfDeath": "2016-11-20"
+        "reasonForDeath": "Assumed dead, ran away"
 
 
     Response: 201, 
@@ -681,7 +700,7 @@ Method: POST
 
     Body:
     {
-        "ownerEmail": "myEmail@mymail.com"
+        "owner": "myEmail@mymail.com"
         "name": "Fluffy",
         "animalTypeID": 1,
         "breed": 1,
@@ -709,7 +728,7 @@ Method: POST
 
     Body:
     {
-        "ownerEmail": "myEmail@mymail.com"
+        "owner": "myEmail@mymail.com"
         "name": "Chevy",
         "animalTypeID": 2,
         "breed": 12,
@@ -723,6 +742,125 @@ Method: POST
     Response: 201, 
     {
         "success": true
+    }
+
+####==== PM Update Cat ====
+/pet/update
+
+Requires: User logged in
+
+Method: PUT
+
+    Body:
+    {
+        "petID": 1,
+        [additional changes]
+    }
+
+    Note: Update is dynamic and can include any of the following in the body:
+    
+        "owner": "markymark@markmail.com" --This will change the owner of a pet based on the given owner email.
+        "name": "Fluffy"
+        "animalTypeID": 1
+        "breed": 1
+        "gender": 1
+        "dateOfBirth": "2016-10-23"
+        "weight": 15.2
+        "height": 5.12
+        "length": 13.56
+        "declawed": "true"
+        "outdoor": "false"
+        "fixed": "true"
+        "dateOfDeath": "2016-11-20"
+        "reasonForDeath": "Old age"
+
+
+    Response: 201, 
+    {
+        "success": true
+    }
+
+####==== PM Update Pet ====
+/pet/update
+
+Requires: User logged in
+
+Method: PUT
+
+    Body:
+    {
+        "petID": 1,
+        [additional changes]
+    }
+
+    Note: Update is dynamic and can include any of the following in the body:
+    
+        "owner": "markymark@markmail.com" --This will change the owner of a pet based on the given owner email.
+        "name": "Fluffy"
+        "animalTypeID": 1
+        "breed": 1
+        "gender": 1
+        "dateOfBirth": "2016-10-23"
+        "weight": 15.2
+        "height": 5.12
+        "length": 13.56
+        "dateOfDeath": "2016-11-20"
+        "reasonForDeath": "Assumed dead, ran away"
+
+
+    Response: 201, 
+    {
+        "success": true
+    }
+
+
+[Back to top](#)
+
+##Admin Endpoints
+
+####==== Get Users ====
+/user/search
+
+Method: GET
+
+    Response: 200, 
+    {
+        "success": true,
+        "users": [
+            {
+                "userid": 13,
+                "email": "markymark@markmail.com",
+                "firstname": "mark",
+                "lastname": "markson"
+            },
+            {
+                "userid": 14,
+                "email": "ilovecats@devin.com",
+                "firstname": "Devon",
+                "lastname": "Digg"
+            },...
+        ]
+    }
+
+####==== Get Specific User ====
+/user/view/{userID}
+
+Method: GET
+
+    Response: 200, 
+    {
+        "success": true,
+        "userinfo": {
+            "email": "markymark@markmail.com",
+            "firstname": "mark",
+            "lastname": "markson",
+            "phonenumber": null,
+            "street": "222 fake street",
+            "city": "guelph",
+            "unit": " ",
+            "locationid": 14,
+            "postalcode": "N1G 3g9"
+        }
     }
 
 [Back to top](#)
