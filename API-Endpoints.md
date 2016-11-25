@@ -757,9 +757,8 @@ Method: PUT
 
     Note: Update is dynamic and can include any of the following in the body:
     
-        "owner": "markymark@markmail.com" --This will change the owner of a pet based on the given owner email.
+        "owner": "markymark@markmail.com" --This will change the owner of a pet based on the given owner email (note that only the current owner can set a new owner).
         "name": "Fluffy"
-        "animalTypeID": 1
         "breed": 1
         "gender": 1
         "dateOfBirth": "2016-10-23"
@@ -793,9 +792,8 @@ Method: PUT
 
     Note: Update is dynamic and can include any of the following in the body:
     
-        "owner": "markymark@markmail.com" --This will change the owner of a pet based on the given owner email.
+        "owner": "markymark@markmail.com" --This will change the owner of a pet based on the given owner email (note that only the current owner can set a new owner).
         "name": "Fluffy"
-        "animalTypeID": 1
         "breed": 1
         "gender": 1
         "dateOfBirth": "2016-10-23"
