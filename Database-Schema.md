@@ -55,8 +55,13 @@ NOTE: This table will have additional columns for special access to sub systems 
 | length         | real                        | 
 | dateofdeath    | date                        | 
 | reasonfordeath | text                        | 
-| lastupdated    | timestamp                   | 
+| lastupdated    | timestamp                   | automatically updated on an update call
 | dateadded      | timestamp                   | default timezone 'EST'
+| ribcage        | real                        | 
+| leglength      | real                        | 
+| lastvisit      | date                        | 
+| disease        | character varying(255)      | 
+| visible        | boolean                     | default true
 
 ###Pet_Cat Table
 |  Column  |  Type   |       Notes        
