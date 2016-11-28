@@ -82,6 +82,7 @@ NOTE: This table will have additional columns for special access to sub systems 
 | waterconsumption | real                   | 
 | foodconsumption  | real                   | 
 | foodbrand        | character varying(255) | 
+| name             | character varying(255) |
 | description      | text                   | 
 | date             | date                   | 
 
