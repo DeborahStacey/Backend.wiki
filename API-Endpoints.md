@@ -580,6 +580,7 @@ Method: GET
                 "foodconsumption": null,
                 "foodbrand": null,
                 "description": null,
+                "name": null,
                 "date": "2016-11-13"
             },
             {
@@ -589,6 +590,7 @@ Method: GET
                 "foodconsumption": "1.2",
                 "foodbrand": "meow mix",
                 "description": " ",
+                "name": "Finest Fish",
                 "date": "2016-11-12"
             }, ...
         ]
@@ -664,6 +666,7 @@ Method: POST
         "brand": "Meow Mix",
         "amount": 1.2,
         "description": " ",
+        "Finest Fish",
         "date": "2016-11-12"
     }
 
