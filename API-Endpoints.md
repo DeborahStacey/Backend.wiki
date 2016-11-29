@@ -340,6 +340,7 @@ Method: GET
                 "breed":1,
                 "firstname": "Bob",
                 "lastname": "Builder",
+                "access" : "read",
                 "lastupdated": "2016-11-08"
             }, ...
         ]
@@ -544,6 +545,7 @@ Method: GET
                 "breed": 1,
                 "firstname": "Not",
                 "lastname": "Cory",
+                "access" : "read",
                 "lastupdated": null
             }, ...
         ]
